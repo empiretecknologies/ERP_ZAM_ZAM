@@ -119,5 +119,45 @@ namespace Empire_ERP.Controllers
                 return Json(new { data = _catchMessage, msgType = 2 });
             }
         }
+        [HttpPost]
+        public IActionResult GenerateStatementPdf(AccountingReport report)
+        {
+            try
+            {
+                if (report.ReportID != 152)
+                {
+                    return Json(new { msg = "This report is not available yet but this will be available soon.", msgType = 2 });
+                }
+
+                var common = CommonHelper.GetValues(HttpContext);
+                var data = _accountingReportService.GetReportData(report, common);
+                if (data.msgType != 1)
+                {
+                    return Json(new { msg = data.msg, msgType = data.msgType });
+                }
+
+                var companyResponse = _companyService.GetCompanyByCode(common.Company);
+                var company = (Company)companyResponse.data;
+                var rows = data.data as List<CustomAccountingReport> ?? new List<CustomAccountingReport>();
+                var lines = rows.Select(x => new ProfitLossLine
+                {
+                    Type = x.StatementType,
+                    Description = x.StatementDescription,
+                    Amount = x.StatementAmount ?? 0
+                });
+
+                var pdf = StatementPdfHelper.BuildProfitAndLoss(company?.C_NAME, report.FromDate, report.ToDate, lines);
+                return File(pdf, "application/pdf");
+            }
+            catch (Exception ex)
+            {
+                string _catchMessage = ex.Message;
+                if (ex.InnerException != null)
+                {
+                    _catchMessage += "<br/>" + ex.InnerException.Message;
+                }
+                return Json(new { data = _catchMessage, msgType = 2 });
+            }
+        }
     }
 }

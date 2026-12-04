@@ -23,7 +23,7 @@ namespace Empire_ERP.Core.Services
             {
 
                 if (report.ReportID == 3 || report.ReportID == 4 || report.ReportID == 6 || report.ReportID == 7 || report.ReportID == 37 || report.ReportID == 92 || report.ReportID == 101 || 
-                    report.ReportID == 103 || (report.ReportID >= 106 && report.ReportID <= 116) || report.ReportID == 119 || report.ReportID == 121 || report.ReportID == 149 || report.ReportID == 150)
+                    report.ReportID == 103 || (report.ReportID >= 106 && report.ReportID <= 116) || report.ReportID == 119 || report.ReportID == 121 || report.ReportID == 149 || report.ReportID == 150 || report.ReportID == 152)
                 {
                     response = _accountingReportRepository.GetReportData(report, common);
                 }

@@ -26,7 +26,7 @@ namespace Empire_ERP.Core.Services
                     (report.ReportID >= 74 && report.ReportID <= 76) || (report.ReportID >= 87 && report.ReportID <= 90) || report.ReportID == 94 || report.ReportID == 95 || 
                     report.ReportID == 117 || report.ReportID == 118 || report.ReportID == 132 || report.ReportID == 133 || report.ReportID == 134 || report.ReportID==135 || 
                     report.ReportID == 137 || (report.ReportID == 100) || (report.ReportID >= 125 && report.ReportID <= 130) || report.ReportID == 138 || report.ReportID == 140 || 
-                    report.ReportID == 141 || report.ReportID == 142 || report.ReportID == 146 || report.ReportID == 34 || report.ReportID == 148)
+                    report.ReportID == 141 || report.ReportID == 142 || report.ReportID == 146 || report.ReportID == 34 || report.ReportID == 148 || report.ReportID == 151)
                 //if ((report.ReportID == 144 || report.ReportID == 145 || report.ReportID == 146 ))
                 {
                     response = _salesInvoiceReportRepository.GetReportData(report, common);

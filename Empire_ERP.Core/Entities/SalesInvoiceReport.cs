@@ -69,6 +69,10 @@
         public decimal? InclTax { get; set; }
         public decimal? CSET { get; set; }
         public decimal? NetAmt { get; set; }
+        public decimal? PurchaseRate { get; set; }
+        public decimal? PurchaseAmount { get; set; }
+        public decimal? ProfitLoss { get; set; }
+        public decimal? ProfitLossPer { get; set; }
         public decimal? Cash { get; set; }
         public decimal? CashTax { get; set; }
         public decimal? BankTax { get; set; }

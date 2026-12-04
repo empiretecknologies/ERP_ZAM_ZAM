@@ -1685,6 +1685,47 @@
                 
             ];
         }
+        else if (reportId == 151) {
+            var formatSignedNumber = function (value, withPercent) {
+                if (value === null || value === undefined || value === '') {
+                    return '';
+                }
+                var num = Number(value);
+                if (isNaN(num)) {
+                    return value;
+                }
+                var formatted = Math.abs(num).toLocaleString('en-US', { maximumFractionDigits: 2 });
+                if (withPercent) {
+                    formatted = formatted + '%';
+                }
+                if (num < 0) {
+                    formatted = '(' + formatted + ')';
+                }
+                return formatted;
+            };
+            var signedNumberCell = function (withPercent) {
+                return function (container, options) {
+                    var span = $('<span>').text(formatSignedNumber(options.value, withPercent));
+                    if (Number(options.value) < 0) {
+                        span.css('color', 'red');
+                    }
+                    span.appendTo(container);
+                };
+            };
+            col = [
+                { dataField: 'voucherDate', caption: 'Date', dataType: 'date', format: 'dd/MM/yyyy', width: 110 },
+                { dataField: 'voucherNo', caption: 'Transaction #', width: 150 },
+                { dataField: 'partyName', caption: 'Party Name', width: 250 },
+                { dataField: 'itemName', caption: 'Item', width: 200 },
+                { dataField: 'posQty', caption: 'Qty', dataType: 'number', width: 80, cellTemplate: signedNumberCell(false) },
+                { dataField: 'rate', caption: 'Rate', dataType: 'number', width: 100, cellTemplate: signedNumberCell(false) },
+                { dataField: 'amt', caption: 'Amount', dataType: 'number', width: 120, cellTemplate: signedNumberCell(false) },
+                { dataField: 'purchaseRate', caption: 'P.Rate', dataType: 'number', width: 100, cellTemplate: signedNumberCell(false) },
+                { dataField: 'purchaseAmount', caption: 'P.Amount', dataType: 'number', width: 120, cellTemplate: signedNumberCell(false) },
+                { dataField: 'profitLoss', caption: 'Profit / Loss', dataType: 'number', width: 130, cellTemplate: signedNumberCell(false) },
+                { dataField: 'profitLossPer', caption: 'Profit / Loss %', dataType: 'number', width: 130, cellTemplate: signedNumberCell(true) },
+            ];
+        }
 
         //debugger;
         if ($('#ReportGridContainer').data('dxDataGrid') != undefined) {
@@ -1729,7 +1770,19 @@
             {
                 empr_helper.DxGridBindingForReportsWithSetting_Aging('#ReportGridContainer', col, dataSrc, empr_helper.reportName, true);
 
-            } 
+            }
+            if (reportId == 151) {
+                $('#ReportGridContainer').dxDataGrid('instance').option('summary.totalItems', [
+                    { column: 'purchaseAmount', summaryType: 'sum', valueFormat: '#,##0.##', displayFormat: '{0}' },
+                    { column: 'profitLoss', summaryType: 'sum', valueFormat: '#,##0.##', displayFormat: '{0}' },
+                    { column: 'Qty', summaryType: 'sum', valueFormat: '#,##0', displayFormat: '{0}' },
+                    { column: 'amt', summaryType: 'sum', valueFormat: '#,##0.##', displayFormat: '{0}' },
+                    //{ column: 'qty', summaryType: 'sum', displayFormat: '{0}' },
+                    //{ column: 'atv', summaryType: 'sum', valueFormat: '#,##0.##', displayFormat: '{0}' },
+                    //{ column: 'asp', summaryType: 'sum', valueFormat: '#,##0.##', displayFormat: '{0}' },
+                    //{ column: 'upt', summaryType: 'sum', displayFormat: '{0}' }
+                ]);
+            }
         }, 400);
         setTimeout(function () {
 

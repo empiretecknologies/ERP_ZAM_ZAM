@@ -159,10 +159,14 @@
         return record;
     },
 
-    GenerateReport: function () {
+    GenerateReport: function (pdfWindow) {
         debugger;
         var dataModel = empr_AccountingReports.GetDataToSave();
         console.log(dataModel);
+        if (Number(dataModel.REPORTID) === 152) {
+            empr_AccountingReports.OpenStatementPdf(dataModel, pdfWindow);
+            return;
+        }
         ajaxHelper.ajaxPostJsonData(dataModel, "/AccountingReports/GenerateReport", function (data) {
             if (data.msgType == 1) {
                 empr_AccountingReports.InitReportGrid(data.data, dataModel.REPORTID);
@@ -171,6 +175,49 @@
                 empr_helper.notify(data.msg, data.msgType);
             }
         }, false, true);
+    },
+
+    OpenStatementPdf: function (dataModel, pdfWindow) {
+        $.ajax({
+            type: 'POST',
+            url: '/AccountingReports/GenerateStatementPdf',
+            data: dataModel,
+            cache: false,
+            xhrFields: { responseType: 'blob' },
+            success: function (data, status, xhr) {
+                var type = xhr.getResponseHeader('Content-Type') || '';
+                if (type.indexOf('application/pdf') >= 0) {
+                    var blob = new Blob([data], { type: 'application/pdf' });
+                    var url = window.URL.createObjectURL(blob);
+                    if (pdfWindow) {
+                        pdfWindow.location = url;
+                    }
+                    else {
+                        window.open(url, '_blank');
+                    }
+                    return;
+                }
+                if (pdfWindow) {
+                    pdfWindow.close();
+                }
+                var reader = new FileReader();
+                reader.onload = function () {
+                    try {
+                        var json = JSON.parse(reader.result);
+                        empr_helper.notify(json.msg || json.data || 'Unable to generate the report.', json.msgType || 2);
+                    } catch (e) {
+                        empr_helper.notify('Unable to generate the report.', 2);
+                    }
+                };
+                reader.readAsText(data);
+            },
+            error: function () {
+                if (pdfWindow) {
+                    pdfWindow.close();
+                }
+                empr_helper.notify('Unable to generate the report.', 2);
+            }
+        });
     },
 
     InitReportGrid: function (dataSrc, reportId) {

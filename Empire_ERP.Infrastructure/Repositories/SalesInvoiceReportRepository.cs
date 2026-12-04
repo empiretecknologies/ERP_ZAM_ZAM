@@ -866,6 +866,34 @@ namespace Empire_ERP.Infrastructure.Repositories
                             jsonDataResult.Add(row);
                         }
                     }
+                    else if (report.ReportID == 151)
+                    {
+                        string query = $"EXEC STKPROC '{report.ReportID}','{report.FromDate.Value.ToString("yyyy-MM-dd")}','{report.ToDate.Value.ToString("yyyy-MM-dd")}','{common.Branch}','{common.Period}','',''";
+                        SqlCommand command = new SqlCommand(query, connection);
+                        connection.Open();
+                        SqlDataReader reader = command.ExecuteReader();
+                        while (reader.Read())
+                        {
+                            var row = new CustomSalesInvoiceReport
+                            {
+                                TRAN_ID = reader["TRAN_ID"] == DBNull.Value ? 0 : Convert.ToInt32(reader["TRAN_ID"]),
+                                VoucherDate = reader["V_DATE"] == DBNull.Value ? "" : Convert.ToDateTime(reader["V_DATE"]).ToString("yyyy-MM-dd"),
+                                VoucherNo = Convert.ToString(reader["VOUCHER_NO"]),
+                                PartyName = reader["PARTY_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["PARTY_NAME"]),
+                                Barcode = reader["BARCODE"] == DBNull.Value ? "" : Convert.ToString(reader["BARCODE"]),
+                                ItemName = reader["ITEM_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["ITEM_NAME"]),
+                                POSQty = reader["QTY"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["QTY"]),
+                                Rate = reader["SALE_RATE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["SALE_RATE"]),
+                                Amt = reader["SALE_AMOUNT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["SALE_AMOUNT"]),
+                                PurchaseRate = reader["PURCHASE_RATE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["PURCHASE_RATE"]),
+                                PurchaseAmount = reader["PURCHASE_AMOUNT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["PURCHASE_AMOUNT"]),
+                                ProfitLoss = reader["PROFIT_LOSS"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["PROFIT_LOSS"]),
+                                ProfitLossPer = reader["PROFIT_LOSS_PER"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["PROFIT_LOSS_PER"]),
+                            };
+                            jsonDataResult.Add(row);
+                        }
+                        reader.Close();
+                    }
                     else if (report.ReportID == 118)
                     {
                         string query = @$"Select TC.CMOB , MAX(TC.CNAME) AS CNAME, MAX(TC.CADD) AS CADD from TBL_POS_CUS TC

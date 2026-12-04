@@ -911,7 +911,27 @@ namespace Empire_ERP.Infrastructure.Repositories
                     decimal sum4 = groupedSums.ContainsKey(4) ? groupedSums[4] ?? 0 : 0;
 
                 }
-
+                else if (report.ReportID == 152)
+                {
+                    using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
+                    {
+                        string query = $"EXEC APROC '{report.ReportID}','{report.FromDate.Value.ToString("yyyy-MM-dd")}','{report.ToDate.Value.ToString("yyyy-MM-dd")}','{report.ControlCode}','{report.AccountCode}','{common.Branch}','{common.Period}'";
+                        SqlCommand command = new SqlCommand(query, connection);
+                        connection.Open();
+                        SqlDataReader reader = command.ExecuteReader();
+                        while (reader.Read())
+                        {
+                            var row = new CustomAccountingReport
+                            {
+                                StatementType = reader["TYPE"] == DBNull.Value ? "" : Convert.ToString(reader["TYPE"]).Trim(),
+                                StatementDescription = reader["DESCRIPTION"] == DBNull.Value ? "" : Convert.ToString(reader["DESCRIPTION"]).Trim(),
+                                StatementAmount = reader["AMOUNT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["AMOUNT"])
+                            };
+                            jsonDataResult.Add(row);
+                        }
+                        reader.Close();
+                    }
+                }
 
                 response.data = jsonDataResult;
                 response.msg = "";

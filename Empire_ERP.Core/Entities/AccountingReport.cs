@@ -5,6 +5,7 @@
         public DateTime? FromDate { get; set; }
         public DateTime? ToDate { get; set; }
         public int? ReportID { get; set; }
+        public int? BCODE { get; set; }
         public string? ControlCode { get; set; }
         public int? AccountCode { get; set; }
     }
@@ -47,5 +48,8 @@
         public string? BILL_NO { get; set; }
         public string? BILL_DATE { get; set; }
         public string? Descr { get; set; }
+        public string? StatementType { get; set; }
+        public string? StatementDescription { get; set; }
+        public decimal? StatementAmount { get; set; }
     }
 }
