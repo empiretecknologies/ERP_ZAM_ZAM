@@ -1,0 +1,528 @@
+/* Zamzam Dashboard — scoped under .empr-dashboard */
+.empr-dashboard {
+    --dash-blue: #055a87;
+    --dash-navy: #04003b;
+    --dash-violet: #7f76ff;
+    --dash-green: #28a745;
+    --dash-red: #dc3545;
+    --dash-gold: #c9a227;
+    --dash-orange: #fd7e14;
+    --dash-text: #1f2d3d;
+    --dash-muted: #6b7a88;
+    --dash-border: #e3eaf0;
+    --dash-soft: #eef5f9;
+    font-family: 'Poppins', sans-serif;
+    color: var(--dash-text);
+    padding-bottom: 10px;
+}
+
+.empr-dashboard a {
+    text-decoration: none;
+}
+
+.empr-dashboard .dash-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.empr-dashboard .dash-title h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--dash-navy);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.empr-dashboard .dash-title span {
+    font-size: 12px;
+    color: var(--dash-muted);
+}
+
+.empr-dashboard .dash-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.empr-dashboard .dash-date,
+.empr-dashboard .dash-duration,
+.empr-dashboard .dash-meta {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 40px;
+    min-height: 40px;
+    background: #fff;
+    border: 1px solid var(--dash-border);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgb(5 90 135 / 4%);
+}
+
+.empr-dashboard .dash-date {
+    gap: 10px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dash-navy);
+    white-space: nowrap;
+}
+
+.empr-dashboard .dash-date i {
+    color: var(--dash-blue);
+}
+
+.empr-dashboard .dash-duration {
+    width: 170px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.empr-dashboard .dash-duration #dashDuration,
+.empr-dashboard .dash-duration .dx-dropdowneditor,
+.empr-dashboard .dash-duration .dx-texteditor {
+    width: 100%;
+    height: 40px !important;
+    min-height: 40px !important;
+}
+
+.empr-dashboard .dash-duration .dx-texteditor {
+    border: 0 !important;
+    background: transparent;
+    box-shadow: none !important;
+}
+
+.empr-dashboard .dash-duration .dx-texteditor-input {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    color: var(--dash-navy) !important;
+    line-height: 40px !important;
+}
+
+.empr-dashboard .dash-meta {
+    gap: 10px;
+    padding: 0 10px 0 14px;
+}
+
+.empr-dashboard .dash-updated {
+    font-size: 12px;
+    color: var(--dash-muted);
+    white-space: nowrap;
+}
+
+.empr-dashboard .dash-refresh {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    color: var(--dash-blue);
+    background: var(--dash-soft);
+}
+
+.empr-dashboard .dash-refresh:hover {
+    background: #dceaf2;
+}
+
+/* KPI cards */
+.empr-dashboard .dash-kpi {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--dash-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgb(5 90 135 / 6%);
+    padding: 16px;
+    height: 100%;
+    min-height: 110px;
+}
+
+.empr-dashboard .dash-kpi-loader,
+.empr-dashboard .dash-chart-loader {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(255 255 255 / 72%);
+    border-radius: 12px;
+    color: var(--dash-blue);
+    font-size: 18px;
+}
+
+.empr-dashboard .dash-kpi-body {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.empr-dashboard .dash-kpi-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex: 0 0 46px;
+}
+
+.empr-dashboard .kpi-green .dash-kpi-icon { background: #e8f7ec; color: var(--dash-green); }
+.empr-dashboard .kpi-blue .dash-kpi-icon { background: #e7f2f8; color: var(--dash-blue); }
+.empr-dashboard .kpi-violet .dash-kpi-icon { background: #eeebff; color: var(--dash-violet); }
+.empr-dashboard .kpi-gold .dash-kpi-icon { background: #f8f1d8; color: var(--dash-gold); }
+.empr-dashboard .kpi-red .dash-kpi-icon { background: #fdebec; color: var(--dash-red); }
+
+.empr-dashboard .dash-kpi-text h4 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dash-muted);
+}
+
+.empr-dashboard .dash-kpi-text h3 {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dash-navy);
+    line-height: 1.2;
+}
+
+.empr-dashboard .dash-kpi-text h3.is-negative {
+    color: var(--dash-red);
+}
+
+.empr-dashboard .dash-kpi-caption {
+    font-size: 12px;
+    color: var(--dash-muted);
+}
+
+/* Cards */
+.empr-dashboard .dash-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--dash-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgb(5 90 135 / 6%);
+    height: 100%;
+    min-height: 320px;
+}
+
+.empr-dashboard .dash-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--dash-border);
+}
+
+.empr-dashboard .dash-card-head h5 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dash-navy);
+}
+
+.empr-dashboard .dash-card-head h5 i {
+    color: var(--dash-blue);
+    margin-right: 6px;
+}
+
+.empr-dashboard .dash-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dash-blue);
+    white-space: nowrap;
+}
+
+.empr-dashboard .dash-card-body {
+    padding: 14px 16px 16px;
+}
+
+/* Sales summary list */
+.empr-dashboard .dash-summary-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.empr-dashboard .dash-summary-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 8px;
+    border-bottom: 1px solid #f0f4f7;
+}
+
+.empr-dashboard .dash-summary-list li:last-child {
+    border-bottom: 0;
+}
+
+.empr-dashboard .dash-summary-list span {
+    font-size: 13px;
+    color: var(--dash-text);
+}
+
+.empr-dashboard .dash-summary-list strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dash-navy);
+}
+
+.empr-dashboard .dash-summary-highlight {
+    background: #eef6fb;
+    border-radius: 8px;
+    border-bottom: 0 !important;
+    margin: 4px 0;
+}
+
+.empr-dashboard .dash-summary-footer span {
+    color: var(--dash-muted);
+}
+
+.empr-dashboard .dash-pct-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #e8f7ec;
+    color: var(--dash-green);
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.empr-dashboard .dash-neg {
+    color: var(--dash-red) !important;
+}
+
+/* Donut charts */
+.empr-dashboard .dash-donut-wrap {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.empr-dashboard .dash-donut {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    flex: 0 0 210px;
+}
+
+.empr-dashboard .dash-chart-donut {
+    width: 100%;
+    height: 100%;
+}
+
+.empr-dashboard .dash-donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    text-align: center;
+    padding: 28px;
+}
+
+.empr-dashboard .dash-donut-center small {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dash-navy);
+    line-height: 1.2;
+}
+
+.empr-dashboard .dash-donut-center span {
+    font-size: 11px;
+    color: var(--dash-muted);
+}
+
+.empr-dashboard .dash-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    min-width: 0;
+    max-height: 230px;
+    overflow: auto;
+}
+
+.empr-dashboard .dash-legend li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 12px;
+}
+
+.empr-dashboard .dash-legend .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex: 0 0 10px;
+}
+
+.empr-dashboard .dash-legend .dash-legend-text {
+    min-width: 0;
+}
+
+.empr-dashboard .dash-legend .dash-legend-label {
+    display: block;
+    font-weight: 600;
+    color: var(--dash-text);
+    line-height: 1.3;
+}
+
+.empr-dashboard .dash-legend .dash-legend-value {
+    display: block;
+    margin-top: 2px;
+    font-weight: 700;
+    color: var(--dash-navy);
+    line-height: 1.3;
+}
+
+.empr-dashboard .dash-legend .dash-legend-pct {
+    display: block;
+    margin-top: 1px;
+    font-size: 11px;
+    color: var(--dash-muted);
+    line-height: 1.3;
+}
+
+/* Tables — Doni style */
+.empr-dashboard .dash-table,
+.empr-dashboard table.dash-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: transparent;
+    --bs-table-hover-bg: transparent;
+    --bs-table-border-color: var(--dash-border);
+    color: var(--dash-text);
+    margin-bottom: 0;
+}
+
+.empr-dashboard .dash-table > :not(caption) > * > *,
+.empr-dashboard table.dash-table > :not(caption) > * > * {
+    background-color: transparent;
+    border-bottom-width: 0;
+    box-shadow: none;
+}
+
+.empr-dashboard .dash-table thead th,
+.empr-dashboard table.dash-table thead th {
+    font-weight: 600;
+    color: var(--dash-muted) !important;
+    background: rgb(5 90 135 / 6%) !important;
+    text-align: left;
+    padding: 8px 10px;
+    white-space: nowrap;
+    border: 0 !important;
+}
+
+.empr-dashboard .dash-table thead th.text-end,
+.empr-dashboard table.dash-table thead th.text-end {
+    text-align: right;
+}
+
+.empr-dashboard .dash-table tbody td,
+.empr-dashboard table.dash-table tbody td {
+    padding: 9px 10px;
+    border: 0 !important;
+    border-bottom: 1px solid var(--dash-border) !important;
+    vertical-align: middle;
+    color: var(--dash-text);
+    white-space: nowrap;
+    background: transparent !important;
+}
+
+.empr-dashboard .dash-table tbody tr:last-child td,
+.empr-dashboard table.dash-table tbody tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+.empr-dashboard .dash-margin-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e8f7ec;
+    color: var(--dash-green);
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.empr-dashboard .dash-margin-badge.is-neg {
+    background: #fdebec;
+    color: var(--dash-red);
+}
+
+/* Inventory mini cards */
+.empr-dashboard .dash-mini-card {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: #f8fafc;
+    border: 1px solid var(--dash-border);
+    border-radius: 10px;
+    padding: 12px;
+    height: 100%;
+    min-height: 88px;
+}
+
+.empr-dashboard .dash-mini-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+}
+
+.empr-dashboard .mini-green .dash-mini-icon { background: #e8f7ec; color: var(--dash-green); }
+.empr-dashboard .mini-gold .dash-mini-icon { background: #f8f1d8; color: var(--dash-gold); }
+.empr-dashboard .mini-orange .dash-mini-icon { background: #fff1e4; color: var(--dash-orange); }
+.empr-dashboard .mini-red .dash-mini-icon { background: #fdebec; color: var(--dash-red); }
+
+.empr-dashboard .dash-mini-card small {
+    display: block;
+    font-size: 11px;
+    color: var(--dash-muted);
+    margin-bottom: 4px;
+}
+
+.empr-dashboard .dash-mini-card strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dash-navy);
+    line-height: 1.25;
+}
+
+@media (max-width: 991.98px) {
+    .empr-dashboard .dash-donut-wrap {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .empr-dashboard .dash-donut {
+        width: 210px;
+        height: 210px;
+        margin: 0 auto;
+    }
+}

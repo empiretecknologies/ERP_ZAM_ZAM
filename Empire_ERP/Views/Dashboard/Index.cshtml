@@ -1,0 +1,278 @@
+@model Empire_ERP.Core.Entities.DashboardViewModel
+@using Newtonsoft.Json
+@{
+	var shellData = new
+	{
+		SelectedDuration = Model.SelectedDuration,
+		Durations = Model.Durations
+	};
+}
+
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+
+<div class="empr-dashboard" id="emprDashboard" data-chart="@JsonConvert.SerializeObject(shellData)">
+
+	<div class="dash-header">
+		<div class="dash-title">
+			<h2>Dashboard</h2>
+			<span>Business Overview | Real-time Position</span>
+		</div>
+		<div class="dash-filters">
+			<div class="dash-date"><i class="fa-regular fa-calendar"></i> <span>@Model.DateRange</span></div>
+			<div class="dash-duration"><div id="dashDuration"></div></div>
+			<div class="dash-meta">
+				<div class="dash-updated"><i class="fa-regular fa-clock"></i> <span>Last Updated: @Model.LastUpdated</span></div>
+				<a href="javascript:;" class="dash-refresh" title="Refresh"><i class="fa-solid fa-rotate-right"></i></a>
+			</div>
+		</div>
+	</div>
+
+	<div class="row g-3 mb-3">
+		@foreach (var kpi in Model.Kpis)
+		{
+			<div class="col-md-3">
+				<div class="dash-kpi @kpi.Css" data-kpi="@kpi.Key" data-format="@kpi.Format">
+					<div class="dash-kpi-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+					<div class="dash-kpi-body">
+						<span class="dash-kpi-icon"><i class="@kpi.Icon"></i></span>
+						<div class="dash-kpi-text">
+							<h4>@kpi.Title</h4>
+							<h3 class="dash-kpi-value" data-raw="@kpi.RawValue.ToString(System.Globalization.CultureInfo.InvariantCulture)">@kpi.Value</h3>
+							<small class="dash-kpi-caption">@kpi.Caption</small>
+						</div>
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+
+	<div class="row g-3 mb-3">
+		<div class="col-md-4">
+			<div class="dash-card dash-card-sales-summary">
+				<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+				<div class="dash-card-head">
+					<h5><i class="fa-solid fa-list"></i> Sales Summary</h5>
+				</div>
+				<div class="dash-card-body">
+					<ul class="dash-summary-list" id="dashSalesSummary">
+						<li>
+							<span>Total Sales</span>
+							<strong id="ssTotalSales">Rs. 0</strong>
+						</li>
+						<li>
+							<span>Cash Sales <em class="dash-pct-badge" id="ssCashPct">0%</em></span>
+							<strong id="ssCashSales">Rs. 0</strong>
+						</li>
+						<li>
+							<span>Credit Sales <em class="dash-pct-badge" id="ssCreditPct">0%</em></span>
+							<strong id="ssCreditSales">Rs. 0</strong>
+						</li>
+						<li>
+							<span>Sales Return</span>
+							<strong id="ssSalesReturn" class="dash-neg">Rs. 0</strong>
+						</li>
+						<li class="dash-summary-highlight">
+							<span>Net Sales</span>
+							<strong id="ssNetSales">Rs. 0</strong>
+						</li>
+						<li class="dash-summary-footer">
+							<span><i class="fa-regular fa-file-lines"></i> Total Invoices</span>
+							<strong id="ssTotalInvoices">0</strong>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="dash-card dash-card-cash-credit">
+				<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+				<div class="dash-card-head">
+					<h5><i class="fa-solid fa-chart-pie"></i> Cash vs Credit Sales</h5>
+				</div>
+				<div class="dash-card-body dash-donut-wrap">
+					<div class="dash-donut">
+						<div id="dashCashCreditChart" class="dash-chart-donut"></div>
+						<div class="dash-donut-center">
+							<small id="dashCashCreditTotal">Rs. 0</small>
+							<span>Total Sales</span>
+						</div>
+					</div>
+					<ul class="dash-legend" id="dashCashCreditLegend"></ul>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="dash-card dash-card-sales-category">
+				<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+				<div class="dash-card-head">
+					<h5><i class="fa-solid fa-cube"></i> Sales by Category</h5>
+				</div>
+				<div class="dash-card-body dash-donut-wrap">
+					<div class="dash-donut">
+						<div id="dashSalesCategoryChart" class="dash-chart-donut"></div>
+						<div class="dash-donut-center">
+							<small id="dashCategoryTotal">Rs. 0</small>
+							<span>Total Sales</span>
+						</div>
+					</div>
+					<ul class="dash-legend dash-legend-scroll" id="dashSalesCategoryLegend"></ul>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row g-3 mb-3">
+		<div class="col-md-4">
+			<div class="dash-card dash-card-top-categories">
+				<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+				<div class="dash-card-head">
+					<h5><i class="fa-solid fa-trophy"></i> Top 5 Selling Categories</h5>
+					<a href="javascript:;" class="dash-link dash-top-categories-viewall">View All <i class="fa-solid fa-arrow-right"></i></a>
+				</div>
+				<div class="dash-card-body">
+					<div class="table-responsive">
+						<table class="table dash-table mb-0" id="dashTopCategories">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>Category</th>
+									<th class="text-end">Sales (Rs.)</th>
+									<th class="text-end">Share</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="dash-card dash-card-top-items">
+				<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+				<div class="dash-card-head">
+					<h5><i class="fa-solid fa-star"></i> Top 5 Profitable Items</h5>
+					<a href="javascript:;" class="dash-link dash-top-items-viewall">View All <i class="fa-solid fa-arrow-right"></i></a>
+				</div>
+				<div class="dash-card-body">
+					<div class="table-responsive">
+						<table class="table dash-table mb-0" id="dashTopItems">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>Item</th>
+									<th class="text-end">Sales (Rs.)</th>
+									<th class="text-end">Profit (Rs.)</th>
+									<th class="text-end">Margin</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="dash-card dash-card-inventory-overview">
+				<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+				<div class="dash-card-head">
+					<h5><i class="fa-solid fa-warehouse"></i> Inventory Overview</h5>
+				</div>
+				<div class="dash-card-body">
+					<div class="row g-2">
+						<div class="col-6">
+							<div class="dash-mini-card mini-green">
+								<span class="dash-mini-icon"><i class="fa-solid fa-cubes"></i></span>
+								<div>
+									<small>Total Stock Qty</small>
+									<strong id="invStockQty">0 pieces</strong>
+								</div>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="dash-mini-card mini-gold">
+								<span class="dash-mini-icon"><i class="fa-solid fa-coins"></i></span>
+								<div>
+									<small>Stock Value</small>
+									<strong id="invStockValue">Rs. 0</strong>
+								</div>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="dash-mini-card mini-orange">
+								<span class="dash-mini-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+								<div>
+									<small>Low Stock Items</small>
+									<strong id="invLowStock">0</strong>
+								</div>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="dash-mini-card mini-red">
+								<span class="dash-mini-icon"><i class="fa-solid fa-ban"></i></span>
+								<div>
+									<small>Out of Stock Items</small>
+									<strong id="invOutStock">0</strong>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="dashTopCategoriesModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-xl modal-dialog-scrollable">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Selling Categories</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<input type="text" class="form-control mb-3" id="dashTopCategoriesSearch" placeholder="Search..." />
+				<div class="table-responsive">
+					<table class="table dash-table mb-0" id="dashTopCategoriesAll">
+						<thead>
+							<tr>
+								<th>#</th>
+								<th>Category</th>
+								<th class="text-end">Sales (Rs.)</th>
+								<th class="text-end">Share</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="dashTopItemsModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-xl modal-dialog-scrollable">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Profitable Items</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<input type="text" class="form-control mb-3" id="dashTopItemsSearch" placeholder="Search..." />
+				<div class="table-responsive">
+					<table class="table dash-table mb-0" id="dashTopItemsAll">
+						<thead>
+							<tr>
+								<th>#</th>
+								<th>Item</th>
+								<th class="text-end">Sales (Rs.)</th>
+								<th class="text-end">Profit (Rs.)</th>
+								<th class="text-end">Margin</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

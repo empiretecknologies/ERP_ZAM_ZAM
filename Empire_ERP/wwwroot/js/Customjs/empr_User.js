@@ -392,6 +392,7 @@ var empr_User = {
         $("#EMAIL").val('').prop('readonly', true);
         $("#userPass").val('').addClass('d-none');
         $("#userconfirmPass").val('').addClass('d-none');
+        $("#DASHBOARD").prop("checked", false);
 
         if (Permissions != "Admin") {
             if (Permissions.r_ADD) {
@@ -427,6 +428,7 @@ var empr_User = {
         $("#EMAIL").val('').prop('readonly', false);
         $("#userPass").val('').removeClass('d-none');
         $("#userconfirmPass").val('').removeClass('d-none');
+        $("#DASHBOARD").prop("checked", false);
         $('#empProfileImgFinal').attr('src', '/Client/Company/default.jpg');
     },
 
@@ -595,6 +597,7 @@ var empr_User = {
         var ASTATUS = $("#ASTATUS").dxSelectBox('instance').option('value');
         var ROLE_TYPE = $("#ROLE_TYPE").dxSelectBox('instance').option('value');
         var MULTIPLE_LOGIN = $('#flexSwitchCheckDefault').is(':checked') ? 1 : 0;
+        var DASHBOARD = $('#DASHBOARD').is(':checked') ? 1 : 0;
 
         var modelRecord = {
             U_ID: U_ID,
@@ -613,7 +616,8 @@ var empr_User = {
             MAC_ID: "",
             ASTATUS: ASTATUS,
             ROLE_TYPE: ROLE_TYPE,
-            MULTIPLE_LOGIN: MULTIPLE_LOGIN
+            MULTIPLE_LOGIN: MULTIPLE_LOGIN,
+            DASHBOARD: DASHBOARD
         }
 
         return modelRecord;
@@ -664,6 +668,7 @@ var empr_User = {
                 $("#EMAIL").val(record.email);
                 $("#CELL_NO").val(record.celL_NO);
                 $("#flexSwitchCheckDefault").prop("checked", record.multiplE_LOGIN == 0 ? false : true);
+                $("#DASHBOARD").prop("checked", record.dashboard == 1);
                 $('#BRANCH').dxSelectBox('instance').option('value', record.branch);
                 $('#ROLE_TYPE').dxSelectBox('instance').option('value', record.rolE_TYPE);
                 $("#USTART_DATE").val(startDate);

@@ -141,14 +141,14 @@ namespace Empire_ERP.Infrastructure.Repositories
                             {
                                 query = "INSERT INTO " + table + " " +
                                             "(U_ID, MAC_ID, USERNAME, CELL_NO, EMAIL, UPASS, CPASS, USTART_DATE, ESTART_DATE, BRANCH, FULLNAME, PICTURES, ROLEID, ROLE_TYPE," +
-                                            "ADD_USER_ID, ADD_DATE, ADD_IP_ADDRESS, ADD_COMPUTER_NAME, ADD_POSTALCODE, ASTATUS, MENU_ID, DLT, MULTIPLE_LOGIN)" +
+                                            "ADD_USER_ID, ADD_DATE, ADD_IP_ADDRESS, ADD_COMPUTER_NAME, ADD_POSTALCODE, ASTATUS, MENU_ID, DLT, MULTIPLE_LOGIN, DASHBOARD)" +
                                             "VALUES" +
                                             "('" + GenerateNextId(common) + "','" + device + "','" + modelRecord.USERNAME + "','" + modelRecord.CELL_NO + "','" + modelRecord.EMAIL + "','" + password + "'," +
                                             "'" + password + "','" + modelRecord.USTART_DATE + "','" + modelRecord.ESTART_DATE + "','" + modelRecord.BRANCH + "','" + modelRecord.FULLNAME + "'," +
                                             "'" + modelRecord.PICTURES + "','" + modelRecord.ROLEID + "','" + modelRecord.ROLE_TYPE + "'," +
                                             "'" + userid + "','" + CommonService.GetDateTime("Pakistan Standard Time") + "','" + Ip + "','" + Computer + "'," +
                                             "'" + Postal + "','" + modelRecord.ASTATUS + "'," +
-                                            "'" + common.MenuID + "','T','"+modelRecord.MULTIPLE_LOGIN + "')";
+                                            "'" + common.MenuID + "','T','"+modelRecord.MULTIPLE_LOGIN + "','" + modelRecord.DASHBOARD + "')";
                                 command.CommandText = query;
                                 command.ExecuteNonQuery();
                                 Duplicationquery = "SELECT COUNT(*) FROM " + table + " WHERE (EMAIL = '" + modelRecord.EMAIL + "' OR USERNAME = '" + modelRecord.USERNAME + "') AND MENU_ID = '" + common.MenuID + "' AND DLT = 'T'";
@@ -188,7 +188,8 @@ namespace Empire_ERP.Infrastructure.Repositories
                                     EDIT_POSTALCODE = '" + Postal + @"',
                                     MAC_ID = '" + device + @"',
                                     ASTATUS = '" + modelRecord.ASTATUS + @"',
-                                    MULTIPLE_LOGIN = '" + modelRecord.MULTIPLE_LOGIN + @"'
+                                    MULTIPLE_LOGIN = '" + modelRecord.MULTIPLE_LOGIN + @"',
+                                    DASHBOARD = '" + modelRecord.DASHBOARD + @"'
                                     WHERE U_ID = '" + modelRecord.U_ID + "' AND MENU_ID = '" + common.MenuID + "'";
 
                                 command.CommandText = query;
@@ -295,7 +296,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                 {
                     using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                     {
-                        string query = "SELECT  u.U_ID, u.MAC_ID, u.MULTIPLE_LOGIN, u.USERNAME, u.CELL_NO, u.EMAIL, u.UPASS, u.CPASS, u.USTART_DATE, u.ESTART_DATE, u.BRANCH, u.ADD_USER_ID," +
+                        string query = "SELECT  u.U_ID, u.MAC_ID, u.MULTIPLE_LOGIN, u.DASHBOARD, u.USERNAME, u.CELL_NO, u.EMAIL, u.UPASS, u.CPASS, u.USTART_DATE, u.ESTART_DATE, u.BRANCH, u.ADD_USER_ID," +
                                        "u.FULLNAME, u.PICTURES, u.ROLEID, u.ROLE_TYPE, " +
                                        "u.ADD_DATE,u.ADD_COMPUTER_NAME,u.ADD_IP_ADDRESS,u.EDIT_USER_ID," +
                                        "u.EDIT_DATE,u.EDIT_COMPUTER_NAME,u.EDIT_IP_ADDRESS,u.ADD_POSTALCODE, r.ROLE_NAME, b.B_NAME as BRANCH_NAME," +
@@ -314,6 +315,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                             {
                                 U_ID = Convert.ToInt32(reader["U_ID"]),
                                 MULTIPLE_LOGIN = Convert.ToInt32(reader["MULTIPLE_LOGIN"]),
+                                DASHBOARD = reader["DASHBOARD"] == DBNull.Value ? 0 : Convert.ToInt32(reader["DASHBOARD"]),
                                 USERNAME = Convert.ToString(reader["USERNAME"]),
                                 CELL_NO = Convert.ToString(reader["CELL_NO"]),
                                 EMAIL = Convert.ToString(reader["EMAIL"]),

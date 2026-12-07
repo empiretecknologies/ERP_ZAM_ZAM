@@ -292,6 +292,24 @@ namespace Empire_ERP.Helpers
             return json;
         }
 
+        public static bool HasDashboardAccess(HttpContext httpContext)
+        {
+            var userIdText = httpContext.Session.GetString("Id");
+            if (string.IsNullOrWhiteSpace(userIdText) || !int.TryParse(userIdText, out int userId))
+            {
+                return false;
+            }
+
+            using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
+            {
+                string query = "SELECT COUNT(1) FROM TBL_USER WHERE U_ID = @UserId AND DLT = 'T' AND ASTATUS = 'Y' AND ISNULL(DASHBOARD, 0) = 1";
+                SqlCommand command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@UserId", userId);
+                connection.Open();
+                return Convert.ToInt32(command.ExecuteScalar()) > 0;
+            }
+        }
+
         public static int? GetLimitByMenueID(int? menuId)
         {
             int? limit = null;
@@ -373,5 +391,3 @@ namespace Empire_ERP.Helpers
         }
     }
 }
-
-                

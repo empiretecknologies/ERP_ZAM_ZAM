@@ -832,7 +832,8 @@ namespace Empire_ERP.Controllers
                                 }
                                 else if (model.MD_ID == 18)
                                 {
-                                    report.SetParameters(new ReportParameter[] { parameter, parameter1, parameter2, parameter7, parameter5, parameter6, parameter8, parameter10, parameter3, parameter4, parameter9, parameter11, parameter12, parameter13, parameter14, parameter15, parameter16, parameter17, parameter18, parameter19, parameter20, parameter24 });
+                                    report.SetParameters(new ReportParameter[] { parameter, parameter1, parameter2, parameter7, parameter5, parameter6, parameter8, parameter10, parameter3, 
+                                        parameter4, parameter9, parameter11, parameter12, parameter13, parameter14, parameter15, parameter16, parameter17, parameter18, parameter19, parameter20, parameter24, parameter49 });
                                     report.Refresh();
                                     report.DataSources.Add(new ReportDataSource() { Name = "PurchaseBillReportDataSet", Value = reportData.Detail });
                                 }

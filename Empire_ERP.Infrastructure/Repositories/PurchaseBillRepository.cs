@@ -2352,7 +2352,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                                  A.TRAN_ID ,A.V_DATE, A.VOUCHER_NO ,
                                 +'0'+CH.ACT_GR_CODE+'-'+CONVERT(NVARCHAR(50),PT.PARTY_CODE)
                                 AS ACT_GRCODE,
-                                A.PARTY_CODE ,PT.PARTY_NAME , ISNULL(A.DISC, 0) AS DISC
+                                A.PARTY_CODE ,PT.PARTY_NAME , ISNULL(A.DISC, 0) AS DISC,A.REMARKS
                                   FROM {table} A   
                                  LEFT OUTER JOIN TBL_BRANCH BR
                                  ON BR.BCODE = A.BCODE
@@ -2370,7 +2370,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                                 A.TRAN_ID, A.V_DATE, A.VOUCHER_NO ,
                                 CH.ACT_GR_CODE,PT.PARTY_CODE,
                                 A.PARTY_CODE ,PT.PARTY_NAME,
-                                A.BCODE,CM.C_NAME, A.DISC";
+                                A.BCODE,CM.C_NAME, A.DISC,A.REMARKS";
 
                     query = @$"SELECT  E.ITEM_NAME+' - '+E.REMARKS AS ITEM_NAME ,B.DT_DESC,
                             SUM(B.QTY) AS QTY 
@@ -2657,6 +2657,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                                 masterData.BRANCH_ADDRESS = Convert.ToString(reader["B_ADDRESS"]);
                                 masterData.BRANCH_PHONE = Convert.ToString(reader["B_TEL"]);
                                 masterData.DISC = Convert.ToDecimal(reader["DISC"]);
+                                masterData.COMMENT = reader["REMARKS"] == DBNull.Value ? "" : Convert.ToString(reader["REMARKS"]);
                             }
                             reader.Close();
                         }

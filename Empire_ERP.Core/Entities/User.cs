@@ -36,6 +36,7 @@
         public string MAC_ID { get; set; }
         public int SHOW_SELECTED { get; set; }
         public int MULTIPLE_LOGIN { get; set; }
+        public int DASHBOARD { get; set; }
     }
 
     public class OTPUser

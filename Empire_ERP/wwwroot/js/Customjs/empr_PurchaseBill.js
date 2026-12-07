@@ -3733,7 +3733,7 @@ var empr_PurchaseBill = {
         }, false, true);
     },
     GeneratePrintReport: function () {
-        //debugger
+        debugger
         empr_PurchaseBill.InitReportTypeDDL();
         let TRAN_ID = empr_helper.selectedBill;
         let V_DATE = empr_PurchaseBill.vdate;
